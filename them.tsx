@@ -7,6 +7,7 @@ export default function ThemeMode({children}:{children:ReactNode}){
 const context=useModeContext();
   const {mode}=context || {};
 
+
 const theme = createTheme({
     palette: {
         mode,
@@ -14,21 +15,34 @@ const theme = createTheme({
             default: mode === 'dark' ? '#000000' : '#ffffff',
             paper:mode==='dark'?'#0000':'#e0d8d8',
         },
-        primary:{main:'#085ac5'},
-        secondary:{main: mode === 'dark' ? '#000000' : '#ffffff'}
+        primary:{main: mode === 'light' ? '#000000' : '#ffffff'},
+        secondary:{main:mode==='dark'?'#085ac5':'#08489c'},
+        
+        text:{
+          secondary:mode === 'dark' ? '#000000' : '#ffffff',
+          primary:mode === 'light' ? '#000000' : '#ffffff',
+        }
     },
     components:{
         MuiButton:{
             styleOverrides:{
                 root:{
-
+                   color:mode === 'light' ? '#000000' : '#ffffff',
+                   textDecoration:"none",
                 }
             }
         },
         MuiTypography:{
             styleOverrides:{
                 root:{
-
+                   color:mode === 'light' ? '#000000' : '#ffffff',
+                }
+            }
+        },
+        MuiIconButton:{
+            styleOverrides:{
+                root:{
+                    color: mode === 'light' ? '#000000' : '#ffffff',
                 }
             }
         }

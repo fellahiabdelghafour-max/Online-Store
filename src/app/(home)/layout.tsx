@@ -4,6 +4,8 @@ import "./globals.css";
 import { ConvexClientProvider } from "../ConvexClientProvider";
 import ModeProvider from "../../../cotext/mode_context";
 import ThemeMode from "../../../them";
+import { Box } from "@mui/material";
+import Nav from "../../../components/navBar/navBar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +33,18 @@ export default function RootLayout({
     <ModeProvider>
       <ThemeMode>
        <ConvexClientProvider>
+        <Box sx={{
+          minHeight:'100vh',
+          bgcolor:'background.default',
+          display:'flex',
+          alignItems:'center',
+          flexDirection:'column'
+        }}>
+              <Nav/>
+
           {children}
+        </Box>
+          
        </ConvexClientProvider>        
       </ThemeMode>
 
