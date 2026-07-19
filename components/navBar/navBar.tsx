@@ -6,7 +6,6 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 
 export default function Nav(){
 
-
     return(<Box sx={{
         width:'90%',
         height:'60px',
