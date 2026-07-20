@@ -6,16 +6,24 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 
 export default function Nav(){
 
-    return(<Box sx={{
+    return(<Box
+       sx={{
+        width:'100vw',
+        position:'fixed',
+        zIndex:1,
+        bgcolor:'background.blurBg'
+       }}>
+    <Box sx={{
         width:'90%',
         height:'60px',
         display:'flex',
         alignItems:'center',
         justifyContent:'space-between',
         flexDirection:'row',
-        mt:2,
-        ml:2
+        m:4,
+
     }}>
+      
         <Stack spacing={1} direction={'row'}
                sx={{
                 alignItems:'center',
@@ -99,8 +107,8 @@ export default function Nav(){
                 },
                 '&:hover::after':{
                     transform:'scaleX(1)'
-                }
-                
+                },
+                bgcolor:'background.paper'
                
           }}>
             <InputLabel htmlFor='Search-Input'sx={{
@@ -109,7 +117,7 @@ export default function Nav(){
                 Search
                 </InputLabel>
              <OutlinedInput
-
+                
              id="Search-Input"
                startAdornment={<InputAdornment position="start">
                   <SearchIcon/>
@@ -126,13 +134,16 @@ export default function Nav(){
             <IconButton>
                 <FavoriteBorderIcon/>
             </IconButton>
-           <Button color="primary" variant="contained"
+           <Button color="secondary" variant="contained"
               sx={{
                  color:"text.secondary"
               }}>
                SignOut
            </Button>
         </Stack>
-
-    </Box>)
+       
+    </Box>        
+    </Box>
+    
+)
 }

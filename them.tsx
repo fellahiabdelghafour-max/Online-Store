@@ -2,10 +2,18 @@
 import { createTheme, ThemeProvider } from "@mui/material";
 import { useModeContext } from "./cotext/mode_context";
 import { ReactNode } from "react";
+  import "@mui/material/styles";
+
+declare module "@mui/material/styles" {
+  interface TypeBackground {
+    blurBg:string;
+  }
+}
 
 export default function ThemeMode({children}:{children:ReactNode}){
 const context=useModeContext();
   const {mode}=context || {};
+
 
 
 const theme = createTheme({
@@ -13,15 +21,17 @@ const theme = createTheme({
         mode,
         background: {
             default: mode === 'dark' ? '#000000' : '#ffffff',
-            paper:mode==='dark'?'#0000':'#e0d8d8',
+            paper:mode==='dark'?'#1e222f':'#eaeaf6',
+            blurBg:mode==='dark'?'#1e222ff3':'rgba(255, 255, 255, 0.95)',
         },
-        primary:{main: mode === 'light' ? '#000000' : '#ffffff'},
-        secondary:{main:mode==='dark'?'#085ac5':'#08489c'},
+        secondary:{main: mode === 'light' ? '#000000' : '#ffffff'},
+        primary:{main:mode==='dark'?'#2578e3':'#2b6fc8'},
         
         text:{
           secondary:mode === 'dark' ? '#000000' : '#ffffff',
           primary:mode === 'light' ? '#000000' : '#ffffff',
-        }
+        },
+        
     },
     components:{
         MuiButton:{
