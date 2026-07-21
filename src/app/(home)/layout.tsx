@@ -30,28 +30,26 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-    <ModeProvider>
-      <ThemeMode>
-       <ConvexClientProvider>
-        <Box sx={{
-          minHeight:'100vh',
-          bgcolor:'background.default',
-          display:'flex',
-          alignItems:'center',
-          flexDirection:'column'
-        }}>
-              <Nav/>
+        <ModeProvider>
+          <ThemeMode>
+            <ConvexClientProvider>
+              <Box
+                sx={{
+                  minHeight: "100vh",
+                  bgcolor: "background.default",
+                  display: "flex",
+                  alignItems: "center",
+                  flexDirection: "column",
+                }}
+              >
+                <Nav />
 
-          {children}
-        </Box>
-          
-       </ConvexClientProvider>        
-      </ThemeMode>
-
-    </ModeProvider>
-
-        
-        </body>
+                {children}
+              </Box>
+            </ConvexClientProvider>
+          </ThemeMode>
+        </ModeProvider>
+      </body>
     </html>
   );
 }
