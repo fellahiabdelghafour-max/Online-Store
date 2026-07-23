@@ -9,7 +9,11 @@ export default function useBannerCard() {
   const [currentIndex, setCurrnentIndex] = useState<number>(1);
   const [transition, setTransition] = useState(true);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [open, setOpen] = useState({ openCreate: false, openDelete: false });
+  const [open, setOpen] = useState({
+    openCreate: false,
+    openDelete: false,
+    openEdite: false,
+  });
   const Banners = useQuery(api.bannerCard.getBannerCards);
   const [BannerId, setBannerId] = useState<Id<"bannerCard">>();
   const bannerCount = Banners?.length ?? 0;

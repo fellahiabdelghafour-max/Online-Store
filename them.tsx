@@ -34,7 +34,7 @@ export default function ThemeMode({ children }: { children: ReactNode }) {
       MuiButton: {
         styleOverrides: {
           root: {
-            color: mode === "light" ? "#000000" : "#ffffff",
+            color:"#ffffff",
             textDecoration: "none",
           },
         },

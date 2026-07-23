@@ -7,5 +7,6 @@ export default defineSchema({
     desc: v.string(),
     image: v.id("_storage"),
     ButtonText: v.string(),
+    distination:v.string(),
   }),
 });

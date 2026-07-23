@@ -11,11 +11,13 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import useBannerCard from "../../hook/bannerCardTranslate/useBannerCard";
-import FormDialogProps from "./../CreateBannerCard/createBannerCard";
+import FormDialogProps from "./CreateBannerCard/createBannerCard";
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
-import DeleteBannerCard from "../DeleteBannerCard/deleteBannerCard";
+import DeleteBannerCard from "./DeleteBannerCard/deleteBannerCard";
 import { Id } from "../../convex/_generated/dataModel";
+import Edite from "./EditeBannerCard/editeBannerCard";
+import Link from "next/link";
 
 export default function BannerCard() {
   const [
@@ -36,9 +38,9 @@ export default function BannerCard() {
   const FakeBanners = hasBanners
     ? [Banners[Banners.length - 1], ...Banners, Banners[0]]
     : [
-        { title: "No Banners", desc: "", ButtonText: "", image: "", _id: "" },
-        { title: "No Banners", desc: "", ButtonText: "", image: "", _id: "" },
-        { title: "No Banners", desc: "", ButtonText: "", image: "", _id: "" },
+        { title: "No Banners", desc: "", ButtonText: "", image: "", _id: "" ,distination:''},
+        { title: "No Banners", desc: "", ButtonText: "", image: "", _id: "" ,distination:''},
+        { title: "No Banners", desc: "", ButtonText: "", image: "", _id: "" ,distination:''},
       ];
 
   return (
@@ -102,29 +104,48 @@ export default function BannerCard() {
               Delete
             </Button>
 
+            <Button
+              color="info"
+              variant="contained"
+              onClick={() => {
+                setOpen({ ...open, openEdite: true });
+                setBannerId(Banner._id as Id<"bannerCard"> | undefined);
+              }}
+              sx={{
+                position: "absolute",
+                top: 250,
+                right: 100,
+              }}
+            >
+              Edite
+            </Button>
+            <Edite  open={open} setOpen={setOpen} id={BannerId} setId={setBannerId}/>
             <DeleteBannerCard open={open} setOpen={setOpen} id={BannerId} />
             <FormDialogProps open={open} setOpen={setOpen} />
             <Stack
               direction={"column"}
               spacing={4}
               sx={{
-                transform: "translate(25%,150%)",
+                transform: "translate(10%,150%)",
               }}
             >
-              <Typography variant="h3">{Banner.title}</Typography>
-              <Typography variant="h6">{Banner.desc}</Typography>
+              <Typography variant="h3" sx={{color:'white', fontWeight:900}}>{Banner.title}</Typography>
+              <Typography variant="h6" sx={{color:'white', fontWeight:700}}>{Banner.desc}</Typography>
+            <Link href={`/${Banner.distination }`}>
               <Button
                 color="primary"
                 variant="contained"
                 sx={{
                   maxWidth: "300px",
                   height: "50px",
-                  color: "text.secondary",
+                  fontWeight:800,
                 }}
               >
                 {Banner.ButtonText}
                 <ArrowForwardIcon />
               </Button>
+            </Link>
+
             </Stack>
             <IconButton
               onClick={prev}

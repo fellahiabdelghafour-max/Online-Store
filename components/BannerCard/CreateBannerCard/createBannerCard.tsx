@@ -9,8 +9,11 @@ import DialogTitle from "@mui/material/DialogTitle";
 import { styled } from "@mui/material/styles";
 import Button from "@mui/material/Button";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import { CreateBannerCard } from "../../srverAction";
+import { CreateBannerCard } from "../../../srverAction";
 import z from "zod";
+import { useToastContext } from "../../../cotext/snack-bar-context";
+import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import imageCompression from "browser-image-compression";
 const VisuallyHiddenInput = styled("input")({
   clip: "rect(0 0 0 0)",
   clipPath: "inset(50%)",
@@ -28,14 +31,19 @@ export const BannerCardsProps = z.object({
   desc: z.string(),
   ButtonText: z.string(),
   image: z.instanceof(File).optional(),
+  distination: z.string(),
 });
 
 export default function FormDialog({
   open,
   setOpen,
 }: {
-  open: { openCreate: boolean; openDelete: boolean };
-  setOpen: (open: { openCreate: boolean; openDelete: boolean }) => void;
+  open: { openCreate: boolean; openDelete: boolean; openEdite: boolean };
+  setOpen: (open: {
+    openCreate: boolean;
+    openDelete: boolean;
+    openEdite: boolean;
+  }) => void;
 }) {
   const handleClose = () => {
     setOpen({ ...open, openCreate: false });
@@ -44,6 +52,7 @@ export default function FormDialog({
       desc: "",
       ButtonText: "",
       image: undefined,
+      distination: "",
     });
   };
   const [info, setInfo] = React.useState<z.infer<typeof BannerCardsProps>>({
@@ -51,16 +60,66 @@ export default function FormDialog({
     desc: "",
     ButtonText: "",
     image: undefined,
+    distination: "",
   });
-  const handleSubmit = async () => {
-    console.log(info);
-    await CreateBannerCard({
-      title: info.title,
-      image: info.image,
-      desc: info.desc,
-      ButtonText: info.ButtonText,
-    });
-    handleClose();
+
+  const [isPending, startTransition] = React.useTransition();
+  const Toast = useToastContext();
+  if (!Toast) return;
+  const { setOpenT, setMessage, setTypeM } = Toast;
+
+  const handleSubmit = () => {
+    if (
+      !info.image ||
+      info.title === "" ||
+      info.ButtonText === "" ||
+      info.desc === "" 
+    ) {
+      setTypeM("warning");
+
+      setMessage("Please fill all spaces");
+
+      setOpenT(true);
+      return;
+    }
+    try {
+      startTransition(async () => {
+        if(!info.image) throw new Error ('No image')
+          const compressedFile = await imageCompression(info.image, {
+            maxSizeMB: 1,
+            maxWidthOrHeight: 1920,
+          });
+        await CreateBannerCard({
+          title: info.title,
+          image: compressedFile,
+          desc: info.desc,
+          ButtonText: info.ButtonText,
+          distination: info.distination,
+        });
+        setTypeM("success");
+        setMessage("Creating Successfully");
+        handleClose();
+        setInfo({
+          title: "",
+          desc: "",
+          ButtonText: "",
+          image: undefined,
+          distination: "",
+        });
+        setOpenT(true);
+      });
+    } catch (error) {
+      setTypeM("error");
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : typeof error === "string"
+            ? error
+            : "An unexpected error occurred";
+
+      setMessage(errorMessage);
+      setOpenT(true);
+    }
   };
 
   return (
@@ -144,7 +203,34 @@ export default function FormDialog({
             "& .MuiInputLabel-root": { color: "black" },
           }}
         />
-
+        <FormControl fullWidth sx={{ mb: 1.5 }}>
+          <InputLabel id="category-select-label" sx={{ color: "black" }}>
+            Category
+          </InputLabel>
+          <Select
+            labelId="category-select-label"
+            id="category-select"
+            value={info.distination}
+            label="Category"
+            onChange={(e) => setInfo({ ...info, distination: e.target.value })}
+            sx={{
+              color: "black",
+              borderRadius: "10px",
+              "& .MuiOutlinedInput-notchedOutline": {
+                borderColor: "#a1a1a1",
+                color: "black",
+              },
+              "&:hover .MuiOutlinedInput-notchedOutline": {
+                borderColor: "black",
+              },
+            }}
+          >
+            <MenuItem value={"Plates"}>Plates</MenuItem>
+            <MenuItem value={"Electronics"}>Electronics</MenuItem>
+            <MenuItem value={"Fashion"}>Fashion</MenuItem>
+            <MenuItem value={"Gaming"}>Gaming</MenuItem>
+          </Select>
+        </FormControl>
         <InputFileUpload setInfo={setInfo} info={info} />
       </DialogContent>
 
@@ -165,6 +251,8 @@ export default function FormDialog({
           variant="contained"
           sx={{ color: "#fff", borderRadius: "10px", px: 3 }}
           onClick={handleSubmit}
+          loading={isPending}
+          loadingPosition="start"
         >
           Create
         </Button>

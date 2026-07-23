@@ -13,6 +13,7 @@ export const createBannerCard = mutation({
     desc: v.string(),
     image: v.id("_storage"),
     ButtonText: v.string(),
+    distination:v.string(),
   },
   handler: async (ctx, args) => {
     const newCard = ctx.db.insert("bannerCard", {
@@ -20,6 +21,7 @@ export const createBannerCard = mutation({
       desc: args.desc,
       image: args.image,
       ButtonText: args.ButtonText,
+      distination:args.distination
     });
     return newCard;
   },
@@ -50,3 +52,34 @@ export const deleteBannerCardById = mutation({
     return DeletedBanner;
   },
 });
+
+export const editeBannerCardById = mutation({
+  args: {
+    id: v.id("bannerCard"),
+    title: v.string(),
+    desc: v.string(),
+    image: v.id("_storage"),
+    ButtonText: v.string(),
+    distination:v.string(),
+  },
+  handler: async (ctx, args) => {
+    const EditedBanner = ctx.db.replace("bannerCard", args.id, {
+      title: args.title,
+      image: args.image,
+      ButtonText: args.ButtonText,
+      desc: args.desc,
+      distination:args.distination
+    });
+
+    return EditedBanner;
+  },
+});
+
+export const getBannerById= query({
+    args:{id:v.id('bannerCard')},
+    handler:async(ctx,args)=>{
+        if(!args.id) throw new Error('No id')
+         const Banner=ctx.db.get('bannerCard',args.id);
+         return Banner;
+    }
+})

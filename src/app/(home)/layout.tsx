@@ -6,6 +6,8 @@ import ModeProvider from "../../../cotext/mode_context";
 import ThemeMode from "../../../them";
 import { Box } from "@mui/material";
 import Nav from "../../../components/navBar/navBar";
+import ToastProvider from "../../../cotext/snack-bar-context";
+import CustomizedSnackbars from "../../../components/SnackBar/snackbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,25 +32,27 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <ModeProvider>
-          <ThemeMode>
-            <ConvexClientProvider>
-              <Box
-                sx={{
-                  minHeight: "100vh",
-                  bgcolor: "background.default",
-                  display: "flex",
-                  alignItems: "center",
-                  flexDirection: "column",
-                }}
-              >
-                <Nav />
-
-                {children}
-              </Box>
-            </ConvexClientProvider>
-          </ThemeMode>
-        </ModeProvider>
+        <ToastProvider>
+          <ModeProvider>
+            <ThemeMode>
+              <ConvexClientProvider>
+                <Box
+                  sx={{
+                    minHeight: "100vh",
+                    bgcolor: "background.default",
+                    display: "flex",
+                    alignItems: "center",
+                    flexDirection: "column",
+                  }}
+                >
+                  <Nav />
+                   <CustomizedSnackbars/>
+                  {children}
+                </Box>
+              </ConvexClientProvider>
+            </ThemeMode>
+          </ModeProvider>
+        </ToastProvider>
       </body>
     </html>
   );

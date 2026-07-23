@@ -16,7 +16,6 @@ export default function ModeProvider({children}:{children:ReactNode}){
        useEffect(()=>{
         localStorage.setItem('mode',mode || 'dark')
     },[mode])
-      console.log(mode)
 return(<ModeContext.Provider value={{mode,setMode}}>
               {children}
      </ModeContext.Provider>)
