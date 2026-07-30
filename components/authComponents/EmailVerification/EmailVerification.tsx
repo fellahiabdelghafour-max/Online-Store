@@ -2,7 +2,7 @@
 import { Box, Button, Card, TextField, Typography } from "@mui/material";
 import { useAction, useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { useEffect, useState } from "react";
+import {useEffect, useState, useTransition } from "react";
 import { useAuthContext } from "../../../cotext/auth_context";
 import useAuth from "../../../hook/useAuth/useAuth";
 import { redirect } from "next/navigation";
@@ -13,6 +13,7 @@ export default function EmailVerification() {
   const isPending = AuthHook?.isPending;
   const AuthContext = useAuthContext();
   const Email = AuthContext?.UpInfo.Email ?? "";
+  const [onSend,startTransition]=useTransition()
   const EmailV = useQuery(api.Functions.emailVerify.getEmailVerification, {
     email: Email,
   });
@@ -24,7 +25,7 @@ export default function EmailVerification() {
   const sendVerificationCodeAction = useAction(
     api.Functions.sendEmail.sendVerificationEmail,
   );
-
+ const regenerateCodeMutation=useMutation(api.Functions.emailVerify.regenerateCode)
   const [errorM, setErrorM] = useState("");
   useEffect(() => {
   if (EmailV) {
@@ -33,7 +34,7 @@ export default function EmailVerification() {
       email: EmailV.Email,
     });
   }
-}, [EmailV,sendVerificationCodeAction]);
+}, [EmailV?.code]);
   if (!EmailV) return null;
 
   function Create() {
@@ -52,6 +53,18 @@ export default function EmailVerification() {
       SignUp?.();
       redirect("/");
     }
+  }
+
+  function RegenerateCode(){
+     try{
+        startTransition(()=>{
+          const id=EmailV?._id
+          if(id){
+            regenerateCodeMutation({id:id})
+            console.log('the code is regenrate')
+          }
+        })
+     }catch(error){console.log(error)}
   }
 
   return (
@@ -114,7 +127,7 @@ export default function EmailVerification() {
           loadingPosition="start"
           onClick={Create}
           variant="contained"
-          disabled={code.length !== 6 && EmailV?.attempts >= 10}
+          disabled={code.length !== 6 }
           sx={{
             py: 1.5,
             fontWeight: 700,
@@ -132,7 +145,9 @@ export default function EmailVerification() {
         >
           {errorM}
         </Typography>
-        <Typography
+        <Button
+         onClick={RegenerateCode}
+         loading={onSend}
           sx={{
             fontSize: "17px",
             color: "#3590ff",
@@ -146,7 +161,7 @@ export default function EmailVerification() {
           }}
         >
           Resent Code
-        </Typography>
+        </Button>
       </Card>
     </Box>
   );
