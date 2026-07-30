@@ -193,7 +193,7 @@ export default function SingUpComopnent() {
           />
         </FormControl>
         <Button
-          onClick={()=>{SignUp?.();router.push('/')}}
+          onClick={()=>{SignUp?.();}}
           variant="contained"
           sx={{
             alignSelf: "stretch",

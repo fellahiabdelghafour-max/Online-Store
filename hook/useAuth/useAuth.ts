@@ -1,60 +1,72 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useAuthContext } from "../../cotext/auth_context";
 import { authClient } from "../../lib/auth-client";
 
 export default function useAuth() {
   const Auth = useAuthContext();
   const [isPending, startTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+
   if (!Auth) return;
   const { InInfo, setInInfo, UpInfo, setUpInfo } = Auth;
+
   function SignUp() {
     const normalizedEmail = UpInfo.Email.trim().toLowerCase();
+    setError(null);
 
-    try {
-      startTransition(() => {
-       const result= authClient.signUp.email({
-          name: UpInfo.UserName,
-          password: UpInfo.Password,
-          email: normalizedEmail,
-        });
-    console.log('reuslt:'+result)
+    startTransition(async () => {
+      const result = await authClient.signUp.email({
+        name: UpInfo.UserName,
+        password: UpInfo.Password,
+        email: normalizedEmail,
       });
-    } catch (error) {
-      console.log('error:'+error);
-    }
-    setUpInfo({
-      UserName: "",
-      Email: "",
-      Password: "",
+
+      if (result.error) {
+        console.error("SignUp error:", result.error);
+        setError(result.error.message || "Sign up failed");
+        return;
+      }
+
+      console.log("SignUp success:", result.data);
+      setUpInfo({
+        UserName: "",
+        Email: "",
+        Password: "",
+      });
     });
   }
+
   function SignIn() {
     const normalizedEmail = InInfo.Email.trim().toLowerCase();
+    setError(null);
 
-    try {
-      startTransition(() => {
-        authClient.signIn.email({
-          password: InInfo.Password,
-          email: normalizedEmail,
-        });
+    startTransition(async () => {
+      const result = await authClient.signIn.email({
+        password: InInfo.Password,
+        email: normalizedEmail,
       });
-    } catch (error) {
-      console.log(error);
-    }
 
-    setInInfo({
-      Email: "",
-      Password: "",
+      if (result.error) {
+        console.error("SignIn error:", result.error);
+        setError(result.error.message || "Sign in failed");
+        return;
+      }
+
+      console.log("SignIn success:", result.data);
+      setInInfo({
+        Email: "",
+        Password: "",
+      });
     });
   }
 
   function SignOut() {
-    startTransition(() => {
-      authClient.signOut({});
+    startTransition(async () => {
+      await authClient.signOut({});
     });
   }
 
-  return { SignOut, SignIn, SignUp, isPending };
+  return { SignOut, SignIn, SignUp, isPending, error };
 }

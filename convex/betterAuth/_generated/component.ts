@@ -1013,4 +1013,24 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
         Name
       >;
     };
+    auth: {
+      getCurrentUser: FunctionReference<"query", "internal", {}, any, Name>;
+    };
+    users: {
+      checkEmailExists: FunctionReference<
+        "query",
+        "internal",
+        { email: string },
+        any,
+        Name
+      >;
+      findUserByEmail: FunctionReference<
+        "query",
+        "internal",
+        { email: string },
+        any,
+        Name
+      >;
+      listUsers: FunctionReference<"query", "internal", {}, any, Name>;
+    };
   };
