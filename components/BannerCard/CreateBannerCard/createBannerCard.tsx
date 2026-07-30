@@ -225,7 +225,7 @@ export default function FormDialog({
               },
             }}
           >
-            <MenuItem value={"Plates"}>Plates</MenuItem>
+            <MenuItem value={"kitchenware"}>kitchenware</MenuItem>
             <MenuItem value={"Electronics"}>Electronics</MenuItem>
             <MenuItem value={"Fashion"}>Fashion</MenuItem>
             <MenuItem value={"Gaming"}>Gaming</MenuItem>

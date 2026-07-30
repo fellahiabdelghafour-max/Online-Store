@@ -30,7 +30,7 @@ export default function DeleteBannerCard({
   const handleSubmit = () => {
     try {
       startTransition(async () => {
-        if (id) await fetchMutation(api.bannerCard.deleteBannerCardById, { id });
+        if (id) await fetchMutation(api.Functions.bannerCard.deleteBannerCardById, { id });
         setMessage("Deleted successfully");
         setTypeM("success");
         setOpenT(true);

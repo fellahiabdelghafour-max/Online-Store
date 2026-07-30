@@ -31,7 +31,7 @@ export default function BannerCard() {
     BannerId,
     setBannerId,
   ] = useBannerCard();
-  const Banners = useQuery(api.bannerCard.getBannerCards);
+  const Banners = useQuery(api.Functions.bannerCard.getBannerCards);
 
   const hasBanners = Banners && Banners.length > 0;
 
@@ -58,11 +58,12 @@ export default function BannerCard() {
           transition: transition ? "transform .5s ease" : "none",
           display: "flex",
         }}
+          onTransitionEnd={handleTransitionEnd}
       >
         {FakeBanners.map((Banner, i) => (
           <Card
             key={i}
-            onTransitionEnd={handleTransitionEnd}
+            
             sx={{
               bgcolor: "background.paper",
               width: "100vw",
@@ -131,12 +132,12 @@ export default function BannerCard() {
             >
               <Typography variant="h3" sx={{color:'white', fontWeight:900}}>{Banner.title}</Typography>
               <Typography variant="h6" sx={{color:'white', fontWeight:700}}>{Banner.desc}</Typography>
-            <Link href={`/${Banner.distination }`}>
+            <Link href={`/products/${Banner.distination }?category=${Banner.distination}`} style={{maxWidth:'300px'}}>
               <Button
                 color="primary"
                 variant="contained"
                 sx={{
-                  maxWidth: "300px",
+                  width: "300px",
                   height: "50px",
                   fontWeight:800,
                 }}

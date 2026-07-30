@@ -1,20 +1,40 @@
+"use client";
 import {
   Box,
   Button,
-  FormControl,
   IconButton,
-  InputAdornment,
-  InputLabel,
-  OutlinedInput,
   Stack,
   Typography,
 } from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
 import ModeButton from "./ModeButton/modeButton";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import Link from "next/link";
+import { useState } from "react";
+import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
+import SearchBar from "./SearchBar/SearchBar";
+import DrawerComponent from "./DrawerComponent/drawerComponent";
+import useAuth from "../../hook/useAuth/useAuth";
+import { authClient } from "../../lib/auth-client";
+import { redirect } from "next/navigation";
+
+export const Shop = [
+  { label: "Shop", href: "/products/All_Products" },
+  { label: "New Arrivals", href: "/products/New_Arivals?sort=desc" },
+  { label: "Discounted", href: "/products/Discounted?discounted=true" },
+  { label: "Best Sellers", href: "/products/Best_Sellers?bestSeller=desc" },
+];
+
+
 
 export default function Nav() {
+  const [open, setOpen] = useState(false);
+  const [label, setLabel] = useState<string | null>(null);
+  const AuthHook = useAuth();
+  const SignOut = AuthHook?.SignOut;
+  const isPending = AuthHook?.isPending;
+  const {data}=authClient.useSession()
+    console.log(data)
   return (
     <Box
       sx={{
@@ -30,117 +50,112 @@ export default function Nav() {
           height: "60px",
           display: "flex",
           alignItems: "center",
-          justifyContent: "space-between",
+          justifyContent: { xs: "center", sm: "center", md: "space-between" },
           flexDirection: "row",
           m: 4,
+          gap: { sm: 5 },
         }}
       >
+        <Button
+          sx={{
+            display: {
+              sm: open ? "none" : "",
+              xs: open ? "none" : "",
+              md: "none",
+            },
+            color: "text.primary",
+          }}
+          onClick={() => setOpen(true)}
+        >
+          <DashboardOutlinedIcon sx={{ fontSize: "30px" }} />
+        </Button>
+       
+         <DrawerComponent open={open} setOpen={setOpen} label={label} setLabel={setLabel}/>
+
         <Stack
           spacing={1}
           direction={"row"}
           sx={{
             alignItems: "center",
+            display: { sm: "none", xs: "none", md: "flex" },
             ":hover": {
               cursor: "pointer",
             },
           }}
         >
-          <Box
-            sx={{
-              width: "20px",
-              height: "20px",
-              bgcolor: "#08489c",
-            }}
-          ></Box>
-          <Typography
-            sx={{
-              fontWeight: 600,
-              fontSize: "20px",
-            }}
-          >
-            HOME
-          </Typography>
-          {["shpe", "New Arrivals", "Brands"].map((name, i) => (
-            <Button
-              key={i}
-              sx={{
-                color: "text.disabled",
-                fontWeight: 600,
-                position: "relative",
-                overflow: "hidden",
-
-                "&::after": {
-                  content: '""',
-                  position: "absolute",
-                  left: 0,
-                  bottom: 0,
-                  width: "100%",
-                  height: "3px",
-                  backgroundColor: "#08489c",
-
-                  transform: "scaleX(0)",
-                  transformOrigin: "left",
-                  transition: "transform .3s ease",
-                },
-
-                "&:hover": {
-                  color: "text.primary",
-                },
-
-                "&:hover::after": {
-                  transform: "scaleX(1)",
-                },
-              }}
+          <Link href={"/"}>
+            <Stack
+              direction={"row"}
+              spacing={1}
+              sx={{ alignItems: "center" }}
+              onClick={() => setLabel(null)}
             >
-              {name}
-            </Button>
+              <Box
+                sx={{
+                  width: "20px",
+                  height: "20px",
+                  bgcolor: "#2d6bfd",
+                  borderRadius: "3px",
+                }}
+              ></Box>
+              <Typography
+                sx={{
+                  fontWeight: 600,
+                  fontSize: "20px",
+                }}
+              >
+                Meridian
+              </Typography>
+            </Stack>
+          </Link>
+
+          {Shop.map((S, i) => (
+            <Link href={S.href} key={i}>
+              <Button
+                onClick={() => setLabel(S.label)}
+                sx={{
+                  color: label === S.label ? "text.primary" : "text.disabled",
+
+                  fontWeight: 600,
+                  position: "relative",
+                  overflow: "hidden",
+
+                  "&::after": {
+                    content: '""',
+                    position: "absolute",
+                    left: 0,
+                    bottom: 0,
+                    width: "100%",
+                    height: "3px",
+                    backgroundColor: "#08489c",
+
+                    transform: label === S.label ? "" : "scaleX(0)",
+                    transformOrigin: "left",
+                    transition: "transform .3s ease",
+                  },
+
+                  "&:hover": {
+                    color: "text.primary",
+                  },
+
+                  "&:hover::after": {
+                    transform: "scaleX(1)",
+                  },
+                }}
+              >
+                {S.label}
+              </Button>
+            </Link>
           ))}
         </Stack>
 
-        <FormControl
-          sx={{
-            color: "text.primary",
-            width: "50%",
-            position: "relative",
-            borderRadius: "4px",
-            ":after": {
-              content: '""',
-              position: "absolute",
-              height: "3px",
-              width: "100%",
-              left: 1,
-              bottom: 0,
-              background: "#08489c",
-              transform: "scaleX(0)",
-              transformOrigin: "left",
-              transition: "transform .6s ease",
-            },
-            "&:hover::after": {
-              transform: "scaleX(1)",
-            },
-            bgcolor: "background.paper",
-          }}
-        >
-          <InputLabel
-            htmlFor="Search-Input"
-            sx={{
-              color: "text.primary",
-            }}
-          >
-            Search
-          </InputLabel>
-          <OutlinedInput
-            id="Search-Input"
-            startAdornment={
-              <InputAdornment position="start">
-                <SearchIcon />
-              </InputAdornment>
-            }
-            label="Search"
-          />
-        </FormControl>
+        <SearchBar />
 
-        <Stack spacing={1} direction={"row"}>
+        <Stack
+          spacing={1}
+          direction={"row"}
+          sx={{ display: { sm: "none", xs: "none", md: "flex" } }}
+        >
           <ModeButton />
           <IconButton>
             <ShoppingCartOutlinedIcon />
@@ -148,17 +163,34 @@ export default function Nav() {
           <IconButton>
             <FavoriteBorderIcon />
           </IconButton>
+          {data?
           <Button
+           onClick={SignOut}
+           loading={isPending}
+           loadingPosition="start"
             color="secondary"
             variant="contained"
             sx={{
               color: "text.secondary",
             }}
           >
-            SignOut
+            Sign out
           </Button>
+          :          <Button
+           onClick={()=>{redirect('/auth/login')}}
+            color="secondary"
+            variant="contained"
+            sx={{
+              color: "text.secondary",
+            }}
+          >
+            Sign In
+          </Button>
+          }
         </Stack>
       </Box>
     </Box>
   );
 }
+
+

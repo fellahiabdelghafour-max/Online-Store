@@ -19,8 +19,8 @@ export default function ThemeMode({ children }: { children: ReactNode }) {
       mode,
       background: {
         default: mode === "dark" ? "#000000" : "#ffffff",
-        paper: mode === "dark" ? "#1e222f" : "#eaeaf6",
-        blurBg: mode === "dark" ? "#1e222ff3" : "rgba(255, 255, 255, 0.95)",
+        paper: mode === "dark" ? "#0f132a" : "#fbf8fd",
+        blurBg: mode === "dark" ? "#1e222fcf" : "rgba(255, 255, 255, 0.87)",
       },
       secondary: { main: mode === "light" ? "#000000" : "#ffffff" },
       primary: { main: mode === "dark" ? "#2578e3" : "#2b6fc8" },
@@ -28,14 +28,15 @@ export default function ThemeMode({ children }: { children: ReactNode }) {
       text: {
         secondary: mode === "dark" ? "#000000" : "#ffffff",
         primary: mode === "light" ? "#000000" : "#ffffff",
+        disabled: "#b8b8b8",
       },
     },
     components: {
       MuiButton: {
         styleOverrides: {
           root: {
-            color:"#ffffff",
-            textDecoration: "none",
+            color: "#ffffff",
+            textTransform: "none",
           },
         },
       },
@@ -47,6 +48,13 @@ export default function ThemeMode({ children }: { children: ReactNode }) {
         },
       },
       MuiIconButton: {
+        styleOverrides: {
+          root: {
+            color: mode === "light" ? "#000000" : "#ffffff",
+          },
+        },
+      },
+      MuiTextField: {
         styleOverrides: {
           root: {
             color: mode === "light" ? "#000000" : "#ffffff",

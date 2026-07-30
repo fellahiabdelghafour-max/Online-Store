@@ -72,7 +72,7 @@ export default function Edite({
     distination: "",
   });
 
-  const banner = useQuery(api.bannerCard.getBannerById, id ? { id } : "skip");
+  const banner = useQuery(api.Functions.bannerCard.getBannerById, id ? { id } : "skip");
 
   React.useEffect(() => {
     if (banner) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "convex/react";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api } from "../../convex/_generated/api";
 import { Id } from "../../convex/_generated/dataModel";
 
@@ -14,17 +14,17 @@ export default function useBannerCard() {
     openDelete: false,
     openEdite: false,
   });
-  const Banners = useQuery(api.bannerCard.getBannerCards);
+  const Banners = useQuery(api.Functions.bannerCard.getBannerCards);
   const [BannerId, setBannerId] = useState<Id<"bannerCard">>();
   const bannerCount = Banners?.length ?? 0;
-  function next() {
-    console.log(bannerCount);
+  const next = useCallback(() => {
     if (isAnimating || bannerCount <= 1) return;
     setIsAnimating(true);
     if (!(currentIndex === bannerCount + 1)) {
       setCurrnentIndex((prev) => prev + 1);
     }
-  }
+  }, [bannerCount, currentIndex, isAnimating]);
+
   function prev() {
     if (isAnimating || bannerCount <= 1) return;
     setIsAnimating(true);
@@ -55,6 +55,14 @@ export default function useBannerCard() {
       });
     }
   }
+
+useEffect(() => {
+  const interval = setInterval(() => {
+    next();
+  }, 3000);
+  return () => clearInterval(interval);
+}, [next]);
+
   return [
     prev,
     next,

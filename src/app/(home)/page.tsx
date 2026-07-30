@@ -1,12 +1,15 @@
 "use client";
-import { Box, Typography } from "@mui/material";
-import BannerCard from "../../../components/BannerCard/bannerCarc";
+import { Box } from "@mui/material";
+import BannerCard from "../../../components/BannerCard/bannerCard";
+import CtegoryCards from "../../../components/Category/categoryCard";
+import Products from "../../../components/Products/HomeProducts";
 
 export default function Home() {
   return (
     <Box sx={{ bgcolor: "background.default" }}>
       <BannerCard />
-      <Typography>Hello world</Typography>
+      <CtegoryCards/>
+      <Products/>
     </Box>
   );
 }

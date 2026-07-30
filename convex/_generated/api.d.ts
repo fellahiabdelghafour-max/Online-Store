@@ -8,7 +8,11 @@
  * @module
  */
 
-import type * as bannerCard from "../bannerCard.js";
+import type * as Functions_bannerCard from "../Functions/bannerCard.js";
+import type * as Functions_category from "../Functions/category.js";
+import type * as Functions_debugListUsers from "../Functions/debugListUsers.js";
+import type * as Functions_emailVerify from "../Functions/emailVerify.js";
+import type * as Functions_product from "../Functions/product.js";
 import type * as http from "../http.js";
 
 import type {
@@ -18,7 +22,11 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  bannerCard: typeof bannerCard;
+  "Functions/bannerCard": typeof Functions_bannerCard;
+  "Functions/category": typeof Functions_category;
+  "Functions/debugListUsers": typeof Functions_debugListUsers;
+  "Functions/emailVerify": typeof Functions_emailVerify;
+  "Functions/product": typeof Functions_product;
   http: typeof http;
 }>;
 
