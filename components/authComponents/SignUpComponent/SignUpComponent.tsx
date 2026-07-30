@@ -16,20 +16,31 @@ import { useAuthContext } from "../../../cotext/auth_context";
 
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { useRouter } from "next/navigation";
-import useAuth from "../../../hook/useAuth/useAuth";
+import { redirect } from "next/navigation";
 
 export default function SingUpComopnent() {
   const [showPassword, setShowPassword] = useState(false);
   const handleClickShowPassword = () => setShowPassword((show) => !show);
   const Auth = useAuthContext();
-  const router = useRouter();
   const UpInfo = Auth?.UpInfo;
   const setUpInfo = Auth?.setUpInfo;
-  const Sign=useAuth();
-  const SignUp=Sign?.SignUp
-
+  const userExist=useQuery(api.Functions.debugListUsers.checkEmailExists,{email:UpInfo?.Email ?? ''})
+  const createEmailVerificationCode=useMutation(api.Functions.emailVerify.createEmailVerification)
   if (!(UpInfo && setUpInfo)) return;
+
+   function transferToVerification(){
+       if(UpInfo?.Email===''||UpInfo?.Password===''||UpInfo?.UserName===''){
+            console.log('please fill all gaps')
+       }
+       else if(userExist){
+             console.log('this user already exist')
+       }
+       else{
+           const email=UpInfo?.Email ?? ''
+           createEmailVerificationCode({email:email})
+           redirect('/auth/verifyEmail');
+       }
+   }
   return (
     <Box
       sx={{
@@ -193,7 +204,7 @@ export default function SingUpComopnent() {
           />
         </FormControl>
         <Button
-          onClick={()=>{SignUp?.();}}
+          onClick={transferToVerification}
           variant="contained"
           sx={{
             alignSelf: "stretch",

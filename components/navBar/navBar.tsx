@@ -34,7 +34,6 @@ export default function Nav() {
   const SignOut = AuthHook?.SignOut;
   const isPending = AuthHook?.isPending;
   const {data}=authClient.useSession()
-    console.log(data)
   return (
     <Box
       sx={{

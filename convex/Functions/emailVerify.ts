@@ -21,7 +21,7 @@ export const createEmailVerification = mutation({
         ExpiredAt: Date.now() + CODE_EXPIRE_TIME,
       });
 
-      return emailIsExist._id;
+      return emailIsExist;
     }
 
     return await ctx.db.insert("EmailVerification", {

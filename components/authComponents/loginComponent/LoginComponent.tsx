@@ -180,7 +180,7 @@ export default function LoginComopnent() {
         <Button
           loading={isPending}
           loadingPosition="start"
-          onClick={()=>{SignIn?.();}}
+          onClick={()=>{SignIn?.();redirect('/')}}
           variant="contained"
           sx={{
             alignSelf: "stretch",
