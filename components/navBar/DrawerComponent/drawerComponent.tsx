@@ -165,7 +165,7 @@ export default function DrawerComponent({
           <Button
             variant="contained"
             color="secondary"
-            sx={{color:'text.primary'}}
+            sx={{color:'text.secondary'}}
             onClick={() => {
               redirect("/auth/login");
             }}

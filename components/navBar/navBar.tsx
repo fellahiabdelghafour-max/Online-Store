@@ -151,13 +151,13 @@ export default function Nav() {
         </Stack>
 
         <SearchBar />
-
+         <ModeButton />
         <Stack
           spacing={1}
           direction={"row"}
           sx={{ display: { sm: "none", xs: "none", md: "flex" } }}
         >
-          <ModeButton />
+          
           <IconButton onClick={() => router.push("/Cart")}>
             <ShoppingCartOutlinedIcon />
           </IconButton>

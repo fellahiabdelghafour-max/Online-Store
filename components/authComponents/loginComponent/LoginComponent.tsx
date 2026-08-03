@@ -14,7 +14,6 @@ import EastIcon from "@mui/icons-material/East";
 import Link from "next/link";
 import { useAuthContext } from "../../../cotext/auth_context";
 import useAuth from "../../../hook/useAuth/useAuth";
-import { redirect } from "next/navigation";
 
 export default function LoginComopnent() {
   const [showPassword, setShowPassword] = useState(false);
@@ -181,7 +180,7 @@ export default function LoginComopnent() {
         <Button
           loading={isPending}
           loadingPosition="start"
-          onClick={()=>{SignIn?.();redirect('/')}}
+          onClick={()=>{SignIn?.()}}
           variant="contained"
           sx={{
             alignSelf: "stretch",

@@ -7,6 +7,7 @@ import AuthProvider from "../../../cotext/auth_context";
 import { Box } from "@mui/material";
 import ModeButton from "../../../components/navBar/ModeButton/modeButton";
 import { Metadata } from "next";
+import CustomizedSnackbars from "../../../components/SnackBar/snackbar";
 
 export const metadata: Metadata = {
   title: "Sign page",
@@ -29,6 +30,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                         overflow: "hidden",
                       }}
                     >
+                      <CustomizedSnackbars/>
                       <Box sx={{ position: "fixed", right: 2, top: 2 }}>
                         <ModeButton />
                       </Box>

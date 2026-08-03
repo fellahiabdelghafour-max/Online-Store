@@ -10,7 +10,6 @@ interface ModeProps {
 const ModeContext = createContext<ModeProps | undefined>(undefined);
 
 export default function ModeProvider({ children }: { children: ReactNode }) {
-  // نفس القيمة دائمًا بأول render، سواء على السيرفر أو العميل — يمنع hydration mismatch
   const [mode, setMode] = useState<'dark' | 'light'>('dark');
   const [mounted, setMounted] = useState(false);
 

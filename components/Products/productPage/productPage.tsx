@@ -45,7 +45,6 @@ export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
   const [open, setOpen] = useState<"edite" | "create" | "delete" | null>(null);
   const [Id, setId] = useState<Id<"Product"> | undefined>(undefined);
   const ProductFav = useQuery(api.Functions.Fav.getFavProductById, { id: id });
-  console.log(ProductFav);
 
   const createFavProductMutation = useMutation(
     api.Functions.Fav.addProductToFav,

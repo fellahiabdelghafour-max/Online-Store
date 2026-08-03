@@ -3,63 +3,86 @@
 import { useState, useTransition } from "react";
 import { useAuthContext } from "../../cotext/auth_context";
 import { authClient } from "../../lib/auth-client";
+import { useToastContext } from "../../cotext/snack-bar-context";
+import { useRouter } from "next/navigation";
 
 export default function useAuth() {
   const Auth = useAuthContext();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
-
-  if (!Auth) return;
+  const ToastContext=useToastContext();
+  const router=useRouter()
+  if (!Auth || !ToastContext) return;
   const { InInfo, setInInfo, UpInfo, setUpInfo } = Auth;
+  const {setOpenT,setMessage,setTypeM}=ToastContext;
 
   function SignUp() {
     const normalizedEmail = UpInfo.Email.trim().toLowerCase();
     setError(null);
 
+      try{
     startTransition(async () => {
-      const result = await authClient.signUp.email({
-        name: UpInfo.UserName,
+      await authClient.signUp.email({
         password: UpInfo.Password,
         email: normalizedEmail,
+        name:UpInfo.UserName
       });
-
-      if (result.error) {
-        console.error("SignUp error:", result.error);
-        setError(result.error.message || "Sign up failed");
-        return;
-      }
-
-      console.log("SignUp success:", result.data);
+     }); 
+      setMessage('Welcom');
+      setTypeM('success');
+      setOpenT(true);
       setUpInfo({
-        UserName: "",
-        Email: "",
-        Password: "",
-      });
-    });
+        Email:'',
+        Password:'',
+        UserName:'',
+      })
+      router.push('/');
+  }catch(error){
+      const M= error instanceof Error?
+         error.message:
+         typeof error==='string'?
+         error:
+         'UnExprected Error';
+               setMessage(M);
+      setTypeM('error');
+      setOpenT(true);
+  }
   }
 
   function SignIn() {
     const normalizedEmail = InInfo.Email.trim().toLowerCase();
     setError(null);
-
+  try{
     startTransition(async () => {
-      const result = await authClient.signIn.email({
+      await authClient.signIn.email({
         password: InInfo.Password,
         email: normalizedEmail,
       });
+     }); 
+      setMessage('Welcom');
+      setTypeM('success');
+      setOpenT(true);
+            setInInfo({
+        Email:'',
+        Password:'',
+      })
+      router.push('/');
+  }catch(error){
+      const M= error instanceof Error?
+         error.message:
+         typeof error==='string'?
+         error:
+         'UnExprected Error';
+               setMessage(M);
+      setTypeM('error');
+      setOpenT(true);
+  }
 
-      if (result.error) {
-        console.error("SignIn error:", result.error);
-        setError(result.error.message || "Sign in failed");
-        return;
-      }
 
-      console.log("SignIn success:", result.data);
-      setInInfo({
-        Email: "",
-        Password: "",
-      });
-    });
+
+
+
+    
   }
 
   function SignOut() {

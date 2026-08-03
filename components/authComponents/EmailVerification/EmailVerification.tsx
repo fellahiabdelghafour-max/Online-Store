@@ -6,7 +6,6 @@ import { api } from "../../../convex/_generated/api";
 import { useEffect, useState, useTransition } from "react";
 import { useAuthContext } from "../../../cotext/auth_context";
 import useAuth from "../../../hook/useAuth/useAuth";
-import { redirect } from "next/navigation";
 
 export default function ForgetPassword() {
   const AuthHook = useAuth();
@@ -54,7 +53,6 @@ export default function ForgetPassword() {
     } else if (EmailV?.ExpiredAt) {
       deleteEmailV({ id: EmailV._id });
       SignUp?.();
-      redirect("/");
     }
   }
 
