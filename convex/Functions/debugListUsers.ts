@@ -2,6 +2,7 @@ import { query } from "../_generated/server";
 import { components } from "../_generated/api";
 import { v } from "convex/values";
 
+
 // Debug function: list users via the Better Auth component
 // Uses ctx.runQuery to access component tables from the main app
 export const listUsers = query({
@@ -21,3 +22,5 @@ export const checkEmailExists = query({
     );
   },
 });
+
+

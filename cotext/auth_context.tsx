@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { createContext, ReactNode, useContext, useState } from "react";
 
 interface AuthContextProps {
@@ -18,6 +18,8 @@ interface AuthContextProps {
     Email: string;
     Password: string;
   }) => void;
+  Email: string;
+  setEmail: (e: string) => void;
 }
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
 
@@ -34,9 +36,11 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     Email: string;
     Password: string;
   }>({ UserName: "", Email: "", Password: "" });
-
+  const [Email, setEmail] = useState("");
   return (
-    <AuthContext.Provider value={{ InInfo, setInInfo, UpInfo, setUpInfo }}>
+    <AuthContext.Provider
+      value={{ InInfo, setInInfo, UpInfo, setUpInfo, Email, setEmail }}
+    >
       {children}
     </AuthContext.Provider>
   );

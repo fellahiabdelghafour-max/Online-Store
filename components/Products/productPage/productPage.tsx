@@ -1,5 +1,5 @@
 "use client";
-import { usePaginatedQuery, useQuery } from "convex/react";
+import { useMutation, usePaginatedQuery, useQuery } from "convex/react";
 import { Id } from "../../../convex/_generated/dataModel";
 import { api } from "../../../convex/_generated/api";
 import { Box, Button, Card, Stack, Typography } from "@mui/material";
@@ -17,6 +17,8 @@ import DeleteProducte from "../DeleteProduct/deleteProduct";
 import EditeProducteDialog from "../EditeProduct/editeProduct";
 import ArrowRightAltIcon from "@mui/icons-material/ArrowRightAlt";
 import { useProductContext } from "../../../cotext/product_context";
+import { authClient } from "../../../lib/auth-client";
+import { useToastContext } from "../../../cotext/snack-bar-context";
 
 const icon_desc = [
   { name: LocalShippingOutlinedIcon, desc: "Free Shipping" },
@@ -25,16 +27,95 @@ const icon_desc = [
 ];
 
 export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
+  const { data } = authClient.useSession();
+  const ToastContext=useToastContext();
   const Product = useQuery(api.Functions.product.getProductById, { id });
-  const ProductContext=useProductContext();
+  const ProductContext = useProductContext();
   const RelatedProducts = usePaginatedQuery(
     api.Functions.product.getProducts,
-    { brand: Product?.brand, sort: "desc",minP:ProductContext?.price.min,maxP:ProductContext?.price.max },
+    {
+      brand: Product?.brand,
+      sort: "desc",
+      minP: ProductContext?.price.min,
+      maxP: ProductContext?.price.max,
+    },
     { initialNumItems: 8 },
   );
   const [counter, setCounter] = useState(1);
   const [open, setOpen] = useState<"edite" | "create" | "delete" | null>(null);
   const [Id, setId] = useState<Id<"Product"> | undefined>(undefined);
+  const ProductFav = useQuery(api.Functions.Fav.getFavProductById, { id: id });
+  console.log(ProductFav);
+
+  const createFavProductMutation = useMutation(
+    api.Functions.Fav.addProductToFav,
+  );
+  const deleteFavProductMutation = useMutation(
+    api.Functions.Fav.deleteFavProduct,
+  );
+
+
+  function createORdeleteFavProduct() {
+    if (!ProductFav) {
+      const UserId = data?.user.id;
+      if (!UserId) return;
+      createFavProductMutation({ UserId: UserId, ProductId: id });
+    } else {
+      if (!data) return;
+      deleteFavProductMutation({ id: ProductFav._id });
+    }
+  }
+
+  const addProductToCartMutation = useMutation(
+    api.Functions.cart.addProductToCart,
+  );
+
+  const updateProductAmountMutation = useMutation(
+    api.Functions.cart.updateCartProductQuantity,
+  );
+  const ProductExist = useQuery(api.Functions.cart.getProductCartById, {
+    id: id,
+  });
+
+
+
+    if(!ToastContext) return;
+  const {setOpenT,setTypeM,setMessage}=ToastContext;
+
+
+  function AddNewProductToCart() {
+    if (!Product || !data || Product.amount < counter) return;
+    try{
+    const UserId = data?.user.id;
+    if (ProductExist) {
+      const newQuantity = ProductExist.quantity + counter;
+      updateProductAmountMutation({
+        id: ProductExist._id,
+        quantity: newQuantity,
+      });
+
+    } else {
+      addProductToCartMutation({
+        UserId: UserId,
+        ProductId: id,
+        quantity: counter,
+      });      
+    }
+    setCounter(1);
+    setMessage('Success');
+    setTypeM('success');
+    setOpenT(true)
+    }    catch(error){
+     const message=  error instanceof Error ?
+                     error.message
+                     :typeof error==='string'
+                     ?error:
+                     'Un expected Error';
+            setMessage(message);
+            setTypeM('error');
+            setOpenT(true)
+    }
+  }
   if (!Product?.image) return;
   return (
     <Box sx={{ width: "100%", px: { xs: 2, md: 4 }, py: 2 }}>
@@ -42,7 +123,7 @@ export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
         sx={{
           width: "100%",
           minHeight: { xs: "100vh", sm: "100vh", md: "70vh" },
-          maxHeight:{ xs: "120vh", sm: "120vh", md: "70vh" },
+          maxHeight: { xs: "120vh", sm: "120vh", md: "70vh" },
           bgcolor: "background.default",
           mt: 20,
           display: "flex",
@@ -117,11 +198,20 @@ export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
           spacing={1}
         >
           <Typography
-            sx={{ color: "text.disabled", fontSize: {xm:'15px',sm:'15px',md:"25px"}, fontWeight: 700 }}
+            sx={{
+              color: "text.disabled",
+              fontSize: { xm: "15px", sm: "15px", md: "25px" },
+              fontWeight: 700,
+            }}
           >
             {Product.brand}
           </Typography>
-          <Typography sx={{ fontSize: {xm:'25px',sm:'25px',md:"35px"}, fontWeight: 900 }}>
+          <Typography
+            sx={{
+              fontSize: { xm: "25px", sm: "25px", md: "35px" },
+              fontWeight: 900,
+            }}
+          >
             {Product.name}
           </Typography>
           <Stack direction={"row"} spacing={2} sx={{ alignItems: "flex-end" }}>
@@ -133,7 +223,7 @@ export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
                 sx={{
                   color: "text.disabled",
                   textDecoration: "line-through 2px",
-                  fontSize: {xm:'10px',sm:'10px',md:"20px"},
+                  fontSize: { xm: "10px", sm: "10px", md: "20px" },
                   fontWeight: 700,
                 }}
               >
@@ -142,92 +232,113 @@ export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
             ) : null}
           </Stack>
 
-          <Typography sx={{ fontSize:{xm:'17px',sm:'17px',md:"27px"}, fontWeight: 700 }}>
+          <Typography
+            sx={{
+              fontSize: { xm: "17px", sm: "17px", md: "27px" },
+              fontWeight: 700,
+            }}
+          >
             {Product.description}
           </Typography>
           <Box>
-            <Stack
-              direction={"row"}
-              spacing={1}
-              sx={{
-                borderBottom: "1px #adadad solid",
-                borderTop: "1px #adadad solid",
-                p: 5,
-                mt: 4,
-                mb: 4,
-              }}
-            >
-              <Typography sx={{ fontSize:'20px', fontWeight: 700 }}>
-                Quantity
+            {Product.amount === 0 ? (
+              <Typography
+                sx={{
+                  color: "error.main",
+                  fontSize: { xm: "15px", sm: "15px", md: "20px" },
+                }}
+              >
+                This product is currently unavailable.
               </Typography>
+            ) : (
               <Stack
                 direction={"row"}
                 spacing={1}
                 sx={{
-                  alignItems: "center",
-                  justifyContent: "center",
-                  bgcolor: "background.paper",
-                  borderRadius: "13px",
+                  borderBottom: "1px #adadad solid",
+                  borderTop: "1px #adadad solid",
+                  p: 5,
+                  mt: 4,
+                  mb: 4,
                 }}
               >
-                <Button
-                  sx={{ color: "text.primary" }}
-                  onClick={() => {
-                    if (counter > 1) {
-                      setCounter(counter - 1);
-                    }
+                <Typography sx={{ fontSize: "20px", fontWeight: 700 }}>
+                  Quantity
+                </Typography>
+                <Stack
+                  direction={"row"}
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                    justifyContent: "center",
+                    bgcolor: "background.paper",
+                    borderRadius: "13px",
                   }}
                 >
-                  <RemoveIcon />
-                </Button>
-                <Typography>{counter}</Typography>
-                <Button
-                  sx={{ color: "text.primary" }}
-                  onClick={() => {
-                    if (counter < Product.amount) {
-                      setCounter(counter + 1);
-                    }
+                  <Button
+                    sx={{ color: "text.primary" }}
+                    onClick={() => {
+                      if (counter > 1) {
+                        setCounter(counter - 1);
+                      }
+                    }}
+                  >
+                    <RemoveIcon />
+                  </Button>
+                  <Typography>{counter}</Typography>
+                  <Button
+                    sx={{ color: "text.primary" }}
+                    onClick={() => {
+                      if (counter < Product.amount) {
+                        setCounter(counter + 1);
+                      }
+                    }}
+                  >
+                    <AddIcon />
+                  </Button>
+                </Stack>
+                <Typography
+                  sx={{
+                    fontSize: { xm: "15px", sm: "15px", md: "20px" },
+                    fontWeight: 700,
+                    color: "text.disabled",
                   }}
                 >
-                  <AddIcon />
-                </Button>
+                  {Product.amount}Available{" "}
+                </Typography>
               </Stack>
-              <Typography
+            )}
+          </Box>
+          <Box>
+            <Stack direction={"row"} sx={{ width: "100%", mb: 4 }} spacing={1}>
+              <Button
+                onClick={AddNewProductToCart}
+                disabled={data && Product.amount !== 0 ? false : true}
+                sx={{ width: "80%", height: "60px" }}
+                color="primary"
+                variant="contained"
+              >
+                Add to Cart
+                <ShoppingCartOutlinedIcon />
+              </Button>
+              <Button
+                disabled={data ? false : true}
+                color={ProductFav && data ? "error" : "secondary"}
+                variant={ProductFav && data ? "contained" : "text"}
+                onClick={createORdeleteFavProduct}
                 sx={{
-                  fontSize: {xm:'15px',sm:'15px',md:"20px"},
-                  fontWeight: 700,
-                  color: "text.disabled",
+                  border: "solid 0.5px",
+                  color: ProductFav && data ? "" : "text.primary",
+                  fontWeight: 900,
+                  ":hover": {
+                    color: ProductFav && data ? "" : "#1f79ff",
+                  },
                 }}
               >
-                {Product.amount}Available{" "}
-              </Typography>
+                <FavoriteBorderIcon />
+              </Button>
             </Stack>
           </Box>
-         <Box>
-          <Stack direction={"row"} sx={{ width: "100%",mb:4 }} spacing={1}>
-            <Button
-              sx={{ width: "80%", height: "60px" }}
-              color="primary"
-              variant="contained"
-            >
-              Add to Cart
-              <ShoppingCartOutlinedIcon />
-            </Button>
-            <Button
-              sx={{
-                border: "solid 0.5px",
-                color: "text.primary",
-                fontWeight: 900,
-                ":hover": {
-                  color: "#1f79ff",
-                },
-              }}
-            >
-              <FavoriteBorderIcon />
-            </Button>
-          </Stack>            
-         </Box>
-
 
           <Stack direction={"row"} spacing={2}>
             {icon_desc.map((D, i) => (
@@ -243,7 +354,10 @@ export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
                   bgcolor: "background.paper",
                 }}
               >
-                <D.name color="primary" sx={{ fontSize:{xm:'20px',sm:'20px',md:"30px"}}} />
+                <D.name
+                  color="primary"
+                  sx={{ fontSize: { xm: "20px", sm: "20px", md: "30px" } }}
+                />
                 <Typography>{D.desc}</Typography>
               </Card>
             ))}

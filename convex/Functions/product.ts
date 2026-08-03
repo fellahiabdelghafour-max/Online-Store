@@ -112,24 +112,20 @@ export const getProducts = query({
         )
         .paginate(args.paginationOpts);
     }
-    // best selers
+    // Best Sellers
     else if (args.sold) {
-      const sold = args.sold || "desc";
       products = await ctx.db
         .query("Product")
-        .withIndex("sold_price", (q) =>
-          q.gte("price", minPrice).lte("price", maxPrice),
-        )
-        .order(sold)
+        .withIndex("sold")
+        .order(args.sold)
         .paginate(args.paginationOpts);
-    }
+    } 
+    
     else if (args.name) {
       const name = args.name;
       products = await ctx.db
         .query("Product")
-        .withSearchIndex("name_price", (q) =>
-          q.search("name", name),
-        )
+        .withSearchIndex("name_price", (q) => q.search("name", name))
         .paginate(args.paginationOpts);
 
       if (minPrice > 0 || maxPrice < Number.MAX_SAFE_INTEGER) {
@@ -229,8 +225,8 @@ export const deleteProduct = mutation({
 export const searchProduct = query({
   args: { name: v.optional(v.string()) },
   handler: async (ctx, args) => {
-     if(!args.name) return null
-       const name=args.name
+    if (!args.name) return null;
+    const name = args.name;
     const SearchProduct = await ctx.db
       .query("Product")
       .withSearchIndex("name", (q) => q.search("name", name))
@@ -248,5 +244,14 @@ export const searchProduct = query({
     );
 
     return SearchProductWithImage;
+  },
+});
+
+export const updateProductAmount = mutation({
+  args: { id: v.id("Product"), amount: v.number() },
+  handler: async (ctx, args) => {
+      ctx.db.patch(args.id, {
+        amount: args.amount,
+          });
   },
 });

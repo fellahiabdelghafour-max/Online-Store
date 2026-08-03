@@ -1,11 +1,5 @@
 "use client";
-import {
-  Box,
-  Button,
-  IconButton,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, Button, IconButton, Stack, Typography } from "@mui/material";
 import ModeButton from "./ModeButton/modeButton";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -16,7 +10,8 @@ import SearchBar from "./SearchBar/SearchBar";
 import DrawerComponent from "./DrawerComponent/drawerComponent";
 import useAuth from "../../hook/useAuth/useAuth";
 import { authClient } from "../../lib/auth-client";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useProductContext } from "../../cotext/product_context";
 
 export const Shop = [
   { label: "Shop", href: "/products/All_Products" },
@@ -25,15 +20,16 @@ export const Shop = [
   { label: "Best Sellers", href: "/products/Best_Sellers?bestSeller=desc" },
 ];
 
-
-
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [label, setLabel] = useState<string | null>(null);
   const AuthHook = useAuth();
   const SignOut = AuthHook?.SignOut;
   const isPending = AuthHook?.isPending;
-  const {data}=authClient.useSession()
+  const { data } = authClient.useSession();
+  const ProductContext = useProductContext();
+  const setShowFav = ProductContext?.setShowFav;
+  const router = useRouter();
   return (
     <Box
       sx={{
@@ -41,6 +37,7 @@ export default function Nav() {
         position: "fixed",
         zIndex: 1,
         bgcolor: "background.blurBg",
+        height: "100px",
       }}
     >
       <Box
@@ -68,8 +65,13 @@ export default function Nav() {
         >
           <DashboardOutlinedIcon sx={{ fontSize: "30px" }} />
         </Button>
-       
-         <DrawerComponent open={open} setOpen={setOpen} label={label} setLabel={setLabel}/>
+
+        <DrawerComponent
+          open={open}
+          setOpen={setOpen}
+          label={label}
+          setLabel={setLabel}
+        />
 
         <Stack
           spacing={1}
@@ -156,40 +158,39 @@ export default function Nav() {
           sx={{ display: { sm: "none", xs: "none", md: "flex" } }}
         >
           <ModeButton />
-          <IconButton>
+          <IconButton onClick={() => router.push("/Cart")}>
             <ShoppingCartOutlinedIcon />
           </IconButton>
-          <IconButton>
+          <IconButton onClick={() => setShowFav?.(true)}>
             <FavoriteBorderIcon />
           </IconButton>
-          {data?
-          <Button
-           onClick={SignOut}
-           loading={isPending}
-           loadingPosition="start"
-            color="secondary"
-            variant="contained"
-            sx={{
-              color: "text.secondary",
-            }}
-          >
-            Sign out
-          </Button>
-          :          <Button
-           onClick={()=>{redirect('/auth/login')}}
-            color="secondary"
-            variant="contained"
-            sx={{
-              color: "text.secondary",
-            }}
-          >
-            Sign In
-          </Button>
-          }
+          {data ? (
+            <Button
+              onClick={SignOut}
+              loading={isPending}
+              loadingPosition="start"
+              color="secondary"
+              variant="contained"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
+              Sign out
+            </Button>
+          ) : (
+            <Button
+              onClick={() => router.push("/auth/login")}
+              color="secondary"
+              variant="contained"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
+              Sign In
+            </Button>
+          )}
         </Stack>
       </Box>
     </Box>
   );
 }
-
-

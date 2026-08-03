@@ -63,7 +63,6 @@ export default function Edite({
     desc: "",
     image: undefined,
   });
-  console.log(id)
   const Category = useQuery(api.Functions.category.getCategory, id ? { id } : "skip");
 
   React.useEffect(() => {

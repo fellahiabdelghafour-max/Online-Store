@@ -11,6 +11,7 @@ import CustomizedSnackbars from "../../../components/SnackBar/snackbar";
 import Footer from "../../../components/Footer/footer";
 import ProductProvider from "../../../cotext/product_context";
 import AuthProvider from "../../../cotext/auth_context";
+import FaveComponent from "../../../components/FavPage/favPage";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,6 +53,7 @@ export default function RootLayout({
                   >
                     <Nav />
                     <CustomizedSnackbars />
+                    <FaveComponent/>
                     {children}
                     <Footer />
                   </Box>

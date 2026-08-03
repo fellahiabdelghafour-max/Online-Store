@@ -24,7 +24,7 @@ export default function Products() {
   const NewArrivals = usePaginatedQuery(
     api.Functions.product.getProducts,
     {
-      sort: "asc",
+      sort: "desc",
     },
     { initialNumItems: 4 },
   );
@@ -33,7 +33,6 @@ export default function Products() {
     api.Functions.product.getProducts,
     {
       sold: "desc",
-      sort: "desc",
     },
     { initialNumItems: 4 },
   );

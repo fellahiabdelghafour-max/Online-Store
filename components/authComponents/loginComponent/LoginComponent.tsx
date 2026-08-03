@@ -131,6 +131,7 @@ export default function LoginComopnent() {
             Password
           </Typography>
           <Typography
+           onClick={()=>{console.log('This feature will be available soon.')}}
             sx={{
               alignSelf: "flex-end",
               color: "#3590ff",

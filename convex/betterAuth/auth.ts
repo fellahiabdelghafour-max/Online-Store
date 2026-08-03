@@ -27,6 +27,14 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
       enabled: true,
       requireEmailVerification: false,
     },
+      user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: false,
+        defaultValue: "user",
+      },
+    },},
     plugins: [convex({ authConfig })],
   } satisfies BetterAuthOptions;
 };

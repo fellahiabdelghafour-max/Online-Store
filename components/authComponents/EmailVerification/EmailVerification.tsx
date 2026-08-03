@@ -1,19 +1,20 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 import { Box, Button, Card, TextField, Typography } from "@mui/material";
 import { useAction, useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import {useEffect, useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useAuthContext } from "../../../cotext/auth_context";
 import useAuth from "../../../hook/useAuth/useAuth";
 import { redirect } from "next/navigation";
 
-export default function EmailVerification() {
+export default function ForgetPassword() {
   const AuthHook = useAuth();
   const SignUp = AuthHook?.SignUp;
   const isPending = AuthHook?.isPending;
   const AuthContext = useAuthContext();
   const Email = AuthContext?.UpInfo.Email ?? "";
-  const [onSend,startTransition]=useTransition()
+  const [onSend, startTransition] = useTransition();
   const EmailV = useQuery(api.Functions.emailVerify.getEmailVerification, {
     email: Email,
   });
@@ -25,16 +26,18 @@ export default function EmailVerification() {
   const sendVerificationCodeAction = useAction(
     api.Functions.sendEmail.sendVerificationEmail,
   );
- const regenerateCodeMutation=useMutation(api.Functions.emailVerify.regenerateCode)
+  const regenerateCodeMutation = useMutation(
+    api.Functions.emailVerify.regenerateCode,
+  );
   const [errorM, setErrorM] = useState("");
   useEffect(() => {
-  if (EmailV) {
-    sendVerificationCodeAction({
-      code: EmailV.code,
-      email: EmailV.Email,
-    });
-  }
-}, [EmailV?.code]);
+    if (EmailV) {
+      sendVerificationCodeAction({
+        code: EmailV.code,
+        email: EmailV.Email,
+      });
+    }
+  }, [EmailV?.code]);
   if (!EmailV) return null;
 
   function Create() {
@@ -55,16 +58,18 @@ export default function EmailVerification() {
     }
   }
 
-  function RegenerateCode(){
-     try{
-        startTransition(()=>{
-          const id=EmailV?._id
-          if(id){
-            regenerateCodeMutation({id:id})
-            console.log('the code is regenrate')
-          }
-        })
-     }catch(error){console.log(error)}
+  function RegenerateCode() {
+    try {
+      startTransition(() => {
+        const id = EmailV?._id;
+        if (id) {
+          regenerateCodeMutation({ id: id });
+          console.log("the code is regenrate");
+        }
+      });
+    } catch (error) {
+      console.log(error);
+    }
   }
 
   return (
@@ -80,22 +85,27 @@ export default function EmailVerification() {
     >
       <Card
         sx={{
-          width: "400px",
-          minHeight: "400px",
           display: "flex",
           flexDirection: "column",
+          alignItems: "stretch",
           justifyContent: "center",
-          alignItems: "center",
-          p: 4,
-          gap: 3,
-          borderRadius: "16px",
+          p: { xs: 3, sm: 4 },
+          m: 1,
+          gap: 2,
+          width: "100%",
+          maxWidth: { xs: 300, sm: 400, md: 520 },
+          bgcolor: "background.paper",
+          border: "1px solid",
+          borderColor: "divider",
+          boxShadow: "0px 0px 7px 1px #828282",
+          borderRadius: 4,
         }}
       >
         <Typography
           sx={{ textAlign: "center", color: "text.primary", fontSize: "20px" }}
         >
-          We sent a verification code to your email, consisting of 6 digits.
-          Please enter it below to verify your email.
+          We have sent a 6-digit verification code to your email. Please enter
+          it below to verify your email.
         </Typography>
 
         <TextField
@@ -127,7 +137,7 @@ export default function EmailVerification() {
           loadingPosition="start"
           onClick={Create}
           variant="contained"
-          disabled={code.length !== 6 }
+          disabled={code.length !== 6}
           sx={{
             py: 1.5,
             fontWeight: 700,
@@ -146,8 +156,8 @@ export default function EmailVerification() {
           {errorM}
         </Typography>
         <Button
-         onClick={RegenerateCode}
-         loading={onSend}
+          onClick={RegenerateCode}
+          loading={onSend}
           sx={{
             fontSize: "17px",
             color: "#3590ff",

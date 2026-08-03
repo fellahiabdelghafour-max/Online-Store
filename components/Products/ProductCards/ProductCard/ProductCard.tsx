@@ -2,6 +2,7 @@ import { Id } from "../../../../convex/_generated/dataModel";
 import { Box, Button, Card, Stack, Typography } from "@mui/material";
 import { MovableFrame } from "../../../MovableFrame/MovabledFrame";
 import { useState } from "react";
+import { authClient } from "../../../../lib/auth-client";
 
 interface ProductProps {
   P: {
@@ -69,7 +70,9 @@ export default function ProductCard({ P, setOpen, setId }: ProductProps) {
       <MovableFrame />
       <Box sx={{ display: hovered === P._id ? "" : "none" }}>
         <Button
-          onClick={() => {
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
             setOpen("edite");
             setId(P._id);
           }}
@@ -89,7 +92,9 @@ export default function ProductCard({ P, setOpen, setId }: ProductProps) {
           Edite
         </Button>
         <Button
-          onClick={() => {
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
             setOpen("delete");
             setId(P._id);
           }}

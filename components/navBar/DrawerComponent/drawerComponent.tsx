@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-expressions */
 "use client";
 import {
   Box,
@@ -15,20 +16,33 @@ import { Shop } from "../navBar";
 import useAuth from "../../../hook/useAuth/useAuth";
 import { authClient } from "../../../lib/auth-client";
 import { redirect } from "next/navigation";
+import { useProductContext } from "../../../cotext/product_context";
 
 const IconButtons = [
   { label: "Favorit", href: "/" },
   { label: "Cart", href: "/" },
 ];
-export default function DrawerComponent({open,setOpen,label,setLabel}:{open:boolean,label:string|null,setOpen:(open:boolean)=>void,setLabel:(label:string|null)=>void}){
-     const AuthHook = useAuth();
-     const SignOut = AuthHook?.SignOut;
-     const isPending = AuthHook?.isPending;
-     const {data}= authClient.useSession();
-    const DrawerList = (
+export default function DrawerComponent({
+  open,
+  setOpen,
+  label,
+  setLabel,
+}: {
+  open: boolean;
+  label: string | null;
+  setOpen: (open: boolean) => void;
+  setLabel: (label: string | null) => void;
+}) {
+  const AuthHook = useAuth();
+  const SignOut = AuthHook?.SignOut;
+  const isPending = AuthHook?.isPending;
+  const { data } = authClient.useSession();
+  const ProductContext = useProductContext();
+  const setShowFav = ProductContext?.setShowFav;
+  const DrawerList = (
     <List>
       {" "}
-      <ListItem onClick={() => setLabel(null)}>
+      <ListItem onClick={() => {setLabel(null),setOpen(false)}}>
         <Link href={"/"}>
           <Stack direction={"row"} spacing={1} sx={{ alignItems: "center" }}>
             <Box
@@ -57,6 +71,7 @@ export default function DrawerComponent({open,setOpen,label,setLabel}:{open:bool
             style={{ textDecoration: "none", color: "inherit", width: "100%" }}
           >
             <ListItemButton
+              onClick={()=>setOpen(false)}
               sx={{
                 display: "block",
                 position: "relative",
@@ -99,43 +114,76 @@ export default function DrawerComponent({open,setOpen,label,setLabel}:{open:bool
           </Link>
         </ListItem>
       ))}
-      {IconButtons.map((B, i) => (
-        <ListItem
-          key={i}
+      <ListItem
+        key={IconButtons[0].label}
 
-          onClick={() => setLabel(null)}
-        >
-          <Link href={B.href}>
-            <Stack direction={"row"} spacing={1} sx={{ alignItems: "center" }}>
-              <Typography
-                sx={{
-                  fontWeight: 600,
-                  fontSize: "20px",
-                }}
-              >
-                {B.label}
-              </Typography>
-            </Stack>
-          </Link>
-        </ListItem>
-      ))}
+        onClick={() => {setShowFav?.(true),setOpen(false)}}
+      >
+        <Link href={IconButtons[0].href}>
+          <Stack direction={"row"} spacing={1} sx={{ alignItems: "center" }}>
+            <Typography
+              sx={{
+                fontWeight: 600,
+                fontSize: "20px",
+              }}
+            >
+              {IconButtons[0].label}
+            </Typography>
+          </Stack>
+        </Link>
+      </ListItem>
+      <ListItem
+        key={IconButtons[1].label}
+
+        onClick={() => {redirect('/Cart');}}
+      >
+        <Link href={IconButtons[1].href}>
+          <Stack direction={"row"} spacing={1} sx={{ alignItems: "center" }}>
+            <Typography
+              sx={{
+                fontWeight: 600,
+                fontSize: "20px",
+              }}
+            >
+              {IconButtons[1].label}
+            </Typography>
+          </Stack>
+        </Link>
+      </ListItem>
       <ListItem>
-        {data?
-        <Button variant="contained" color="secondary" onClick={SignOut} loading={isPending} loadingPosition="start">
-          Sign Out
-        </Button>
-        :<Button variant="contained" color='secondary' onClick={()=>{redirect('/auth/login')}}>
-             Sign In
-            </Button>}
+        {data ? (
+          <Button
+            variant="contained"
+            color="secondary"
+            onClick={SignOut}
+            loading={isPending}
+            loadingPosition="start"
+          >
+            Sign Out
+          </Button>
+        ) : (
+          <Button
+            variant="contained"
+            color="secondary"
+            sx={{color:'text.primary'}}
+            onClick={() => {
+              redirect("/auth/login");
+            }}
+          >
+            Sign In
+          </Button>
+        )}
       </ListItem>
     </List>
   );
 
-        return <Drawer
-          sx={{ display: { sm: "", xs: "", md: "none" } }}
-          open={open}
-          onClose={() => setOpen(false)}
-        >
-          {DrawerList}
-        </Drawer>
+  return (
+    <Drawer
+      sx={{ display: { sm: "", xs: "", md: "none" } }}
+      open={open}
+      onClose={() => setOpen(false)}
+    >
+      {DrawerList}
+    </Drawer>
+  );
 }

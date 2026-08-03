@@ -33,7 +33,7 @@ export default defineSchema({
     .index("Category_Price", ["Category", "price"])
     .index("brand_price", ["brand", "price"])
     .index("brand_category_price", ["brand", "Category", "price"])
-    .index("sold_price", ["price", "sold"])
+    .index("sold", ["sold"])
     .index("discount_price", ["discount", "price"])
     .searchIndex("name_price", { searchField: "name", filterFields: ["price"] })
     .searchIndex("name", { searchField: "name" }),
@@ -41,7 +41,42 @@ export default defineSchema({
     Email: v.string(),
     ExpiredAt: v.number(),
     attempts: v.number(),
-    code:v.number(),
+    code: v.number(),
+  }).index("Email", ["Email"]),
+
+  Cart: defineTable({
+    ProductId: v.id("Product"),
+    quantity: v.number(),
+    UserId: v.string(),
   })
-  .index('Email',['Email']),
+  .index('ProductId',['ProductId'])
+  .index("userId", ["UserId"]),
+  Favorit: defineTable({
+    UserId: v.string(),
+    ProductId: v.id("Product"),
+  })
+  .index('ProductId',['ProductId'])
+  .index("userId", ["UserId"]),
+  Order: defineTable({
+    UserId: v.string(),
+    status: v.union(
+      v.literal("pending"),
+      v.literal("processing"),
+      v.literal("shipped"),
+      v.literal("delivered"),
+      v.literal("canceled"),
+    ),
+    Wilaya:v.string(),
+    Daira:v.string(),
+    City:v.string(),
+    PhoneN:v.union(v.number(),v.literal('')),
+    FullName:v.string(),
+    totalPrice: v.number(),
+  }).index("userId", ["UserId"]),
+  OrderItem: defineTable({
+    OrderId: v.id("Order"),
+    ProductId: v.id("Product"),
+    quantity: v.number(),
+    price: v.number(),
+  }).index('OId',['OrderId']),
 });
