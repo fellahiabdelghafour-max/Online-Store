@@ -6,6 +6,12 @@ import { ConvexClientProvider } from "../ConvexClientProvider";
 import AuthProvider from "../../../cotext/auth_context";
 import { Box } from "@mui/material";
 import ModeButton from "../../../components/navBar/ModeButton/modeButton";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Sign page",
+  description: "Sign in/up",
+};
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
