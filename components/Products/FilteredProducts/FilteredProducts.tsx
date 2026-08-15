@@ -73,14 +73,12 @@ export default function FilteredProducts({
       />
       <DeleteProducte open={open} setOpen={setOpen} id={id} />
 
-      {/*Discounted*/}
       <ProductCard
         setOpen={setOpen}
         Product={Products}
         setId={setId}
         Title={name}
       />
-      {/*==Discounted==*/}
 
       <Box
         sx={{

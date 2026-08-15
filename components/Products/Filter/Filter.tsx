@@ -24,9 +24,8 @@ export function Filter() {
         onClick={() => setOpenFilter(true)}
         sx={{
           display: openFilter ? "none" : "",
-          position: "fixed",
-          bottom: 400,
-          left: 9,
+          position:'fixed',
+          transform:'translate(10px,50%)',
           zIndex: 1,
           color: "text.primary",
           fontWeight: 700,
@@ -39,39 +38,41 @@ export function Filter() {
       <Box
         sx={{
           position: "fixed",
-          bottom: 400,
-          left: 9,
-          width: { xs: "50%", sm: "30%", md: "15%" },
-          minHeight: 200,
+          transform:'translate(10px,50%)',
+          maxWidth: { xs: "30%", sm: "30%", md: "15%" },
+          minHeight: 150,
           zIndex: 1,
           bgcolor: "background.paper",
           display: openFilter ? "flex" : "none",
           alignItems: "flex-start",
           flexDirection: "column",
-          px: 2,
+          p: 1,
           gap: 2,
         }}
       >
+        <Stack direction={'row'} sx={{justifyContent:'space-between',direction:'rtl',alignItems:'center'}}>
         <IconButton
-          sx={{ position: "absolute", top: 0, right: 0 }}
           onClick={() => setOpenFilter(false)}
         >
           <CloseFullscreenIcon />
         </IconButton>
-        <Typography sx={{ fontSize: "30px", fontWeight: 700 }}>
-          Filter <FilterAltOutlinedIcon />
-        </Typography>
-        <Typography sx={{ fontSize: "20px", fontWeight: 700 }}>
+        <FilterAltOutlinedIcon />
+        <Typography sx={{ fontSize: {xs:'20px',sm:'20px',md:'30px'}, fontWeight: 700 }}>
+          Filter 
+        </Typography>          
+        </Stack>
+
+        <Typography sx={{ fontSize:{xs:'10px',sm:'10px',md:'10px'}, fontWeight: 700 }}>
           Price Range
         </Typography>
         <Stack
-          direction={"row"}
+          direction={{xs:'column',sm:'column',md:"row"}}
           spacing={1}
           sx={{
             width: "100%",
             alignItems: "center",
             justifyContent: "center",
-            px: 2,
+            px: 1,
           }}
         >
           <TextField
@@ -88,6 +89,7 @@ export function Filter() {
               boxShadow: "none",
               border: "1px solid text.primary",
               bgcolor: "background.default",
+              width:{xs:'100%',sm:'100%',md:'50%'},
               "& .MuiInputLabel-root": { color: "text.disabled" },
             }}
           />
@@ -106,6 +108,7 @@ export function Filter() {
               boxShadow: "none",
               border: "1px solid text.primary",
               bgcolor: "background.default",
+              width:{xs:'100%',sm:'100%',md:'50%'},
               "& .MuiInputLabel-root": { color: "text.disabled" },
               "& .MuiInputLabel-root.Mui-focused": { color: "text.disabled" },
             }}

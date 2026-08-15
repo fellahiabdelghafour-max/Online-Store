@@ -38,9 +38,30 @@ export default function BannerCard() {
   const FakeBanners = hasBanners
     ? [Banners[Banners.length - 1], ...Banners, Banners[0]]
     : [
-        { title: "No Banners", desc: "", ButtonText: "", image: "", _id: "" ,distination:''},
-        { title: "No Banners", desc: "", ButtonText: "", image: "", _id: "" ,distination:''},
-        { title: "No Banners", desc: "", ButtonText: "", image: "", _id: "" ,distination:''},
+        {
+          title: "Please wait ...",
+          desc: "",
+          ButtonText: "",
+          image: "",
+          _id: "",
+          distination: "",
+        },
+        {
+          title: "Please wait ...",
+          desc: "",
+          ButtonText: "",
+          image: "",
+          _id: "",
+          distination: "",
+        },
+        {
+          title: "Please wait ...",
+          desc: "",
+          ButtonText: "",
+          image: "",
+          _id: "",
+          distination: "",
+        },
       ];
 
   return (
@@ -48,135 +69,168 @@ export default function BannerCard() {
       sx={{
         position: "relative",
         overflow: "hidden",
+        pt: { xs: "81px", sm: "81px", md: "" },
       }}
     >
       <Box
         sx={{
           width: "100vw",
-          height: "100vh",
+          height: { xs: "40vh", sm: "40vh", md: "100vh" },
           transform: `translateX(${-(currentIndex * 100)}%)`,
           transition: transition ? "transform .5s ease" : "none",
           display: "flex",
         }}
-          onTransitionEnd={handleTransitionEnd}
+        onTransitionEnd={handleTransitionEnd}
       >
         {FakeBanners.map((Banner, i) => (
           <Card
             key={i}
-            
+
             sx={{
               bgcolor: "background.paper",
               width: "100vw",
-              height: "100vh",
+              height: "100%",
               backgroundImage: `url(${Banner.image})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
               flexShrink: 0,
               position: "relative",
+              display: { xs: "flex", sm: "flex", md: "block" },
+              alignItems: "center",
+              justifyContent:'center',
             }}
           >
-            <Button
-              color="primary"
-              variant="contained"
-              onClick={() => setOpen({ ...open, openCreate: true })}
-              sx={{
-                position: "absolute",
-                top: 200,
-                right: 200,
-              }}
-            >
-              Creat Banner Card
-            </Button>
+            <Box sx={{ display: "none" }}>
+              <Button
+                color="primary"
+                variant="contained"
+                onClick={() => setOpen({ ...open, openCreate: true })}
+                sx={{
+                  position: "absolute",
+                  top: 200,
+                  right: 200,
+                }}
+              >
+                Creat Banner Card
+              </Button>
 
-            <Button
-              color="warning"
-              variant="contained"
-              onClick={() => {
-                setOpen({ ...open, openDelete: true });
-                setBannerId(Banner._id as Id<"bannerCard"> | undefined);
-              }}
-              sx={{
-                position: "absolute",
-                top: 200,
-                right: 100,
-              }}
-            >
-              Delete
-            </Button>
+              <Button
+                color="warning"
+                variant="contained"
+                onClick={() => {
+                  setOpen({ ...open, openDelete: true });
+                  setBannerId(Banner._id as Id<"bannerCard"> | undefined);
+                }}
+                sx={{
+                  position: "absolute",
+                  top: 200,
+                  right: 100,
+                }}
+              >
+                Delete
+              </Button>
 
-            <Button
-              color="info"
-              variant="contained"
-              onClick={() => {
-                setOpen({ ...open, openEdite: true });
-                setBannerId(Banner._id as Id<"bannerCard"> | undefined);
-              }}
-              sx={{
-                position: "absolute",
-                top: 250,
-                right: 100,
-              }}
-            >
-              Edite
-            </Button>
-            <Edite  open={open} setOpen={setOpen} id={BannerId} setId={setBannerId}/>
+              <Button
+                color="info"
+                variant="contained"
+                onClick={() => {
+                  setOpen({ ...open, openEdite: true });
+                  setBannerId(Banner._id as Id<"bannerCard"> | undefined);
+                }}
+                sx={{
+                  position: "absolute",
+                  top: 250,
+                  right: 100,
+                }}
+              >
+                Edite
+              </Button>
+            </Box>
+
+            <Edite
+              open={open}
+              setOpen={setOpen}
+              id={BannerId}
+              setId={setBannerId}
+            />
             <DeleteBannerCard open={open} setOpen={setOpen} id={BannerId} />
             <FormDialogProps open={open} setOpen={setOpen} />
             <Stack
               direction={"column"}
-              spacing={4}
+              spacing={{ xs: 1, sm: 1, md: 4 }}
               sx={{
-                transform: "translate(10%,150%)",
+                transform: { xs: "", sm: "", md: "translate(10%,150%)" },
+                width: { xs: "75%", sm: "75%", md: "100%" },
               }}
             >
-              <Typography variant="h3" sx={{color:'white', fontWeight:900}}>{Banner.title}</Typography>
-              <Typography variant="h6" sx={{color:'white', fontWeight:700}}>{Banner.desc}</Typography>
-            <Link href={`/products/${Banner.distination }?category=${Banner.distination}`} style={{maxWidth:'300px'}}>
-              <Button
-                color="primary"
-                variant="contained"
+              <Typography
                 sx={{
-                  width: "300px",
-                  height: "50px",
-                  fontWeight:800,
+                  color: "white",
+                  fontWeight: {xs:700,sm:700,md:900},
+                  fontSize: { xs: "27px", sm: "27px", md: "30px" },
                 }}
               >
-                {Banner.ButtonText}
-                <ArrowForwardIcon />
-              </Button>
-            </Link>
-
+                {Banner.title}
+              </Typography>
+              <Typography
+                sx={{
+                  color: "white",
+                  fontWeight: {xs:500,sm:500,md:700},
+                  fontSize: { xs: "17px", sm: "17px", md: "20px" },
+                }}
+              >
+                {Banner.desc}
+              </Typography>
+              <Link
+                href={`/products/${Banner.distination}?category=${Banner.distination}`}
+                style={{ maxWidth: "300px" }}
+              >
+                <Button
+                  color="primary"
+                  variant="contained"
+                  sx={{
+                    width: { xs: "100px", sm: "150px", md: "300px" },
+                    height: "50px",
+                    fontWeight: {xs:600,sm:600,md:800},
+                    fontSize: { xs: "13px", sm: "13px", md: "20px" },
+                    display:Banner.ButtonText===''?'none':'',
+                  }}
+                >
+                  {Banner.ButtonText}
+                  <ArrowForwardIcon />
+                </Button>
+              </Link>
             </Stack>
             <IconButton
               onClick={prev}
               sx={{
                 position: "absolute",
-                left: 80,
+                left: { xs: 1, sm: 1, md: 80 },
                 top: "50%",
                 color: "black",
                 backdropFilter: "blur(10px)",
-                height: "60px",
-                width: "60px",
+                height: { xs: "30px", sm: "30px", md: "60px" },
+                width: { xs: "30px", sm: "30px", md: "60px" },
                 bgcolor: "#ffffff0e",
               }}
             >
-              <ArrowBackIosIcon />
+              <ArrowBackIosIcon sx={{fontSize:{ xs: "15px", sm: "15px", md: "30px" },}} />
             </IconButton>
             <IconButton
               onClick={next}
               sx={{
                 position: "absolute",
-                right: 80,
+                right: { xs: 1, sm: 1, md: 80 },
                 top: "50%",
                 color: "black",
                 backdropFilter: "blur(10px)",
-                height: "60px",
-                width: "60px",
+                height: { xs: "30px", sm: "30px", md: "60px" },
+                width: { xs: "30px", sm: "30px", md: "60px" },
                 bgcolor: "#ffffff0e",
               }}
             >
-              <ArrowForwardIosIcon />
+              <ArrowForwardIosIcon sx={{fontSize:{ xs: "15px", sm: "15px", md: "30px" },}}/>
             </IconButton>
           </Card>
         ))}

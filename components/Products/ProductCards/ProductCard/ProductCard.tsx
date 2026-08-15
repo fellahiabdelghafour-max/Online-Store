@@ -2,7 +2,6 @@ import { Id } from "../../../../convex/_generated/dataModel";
 import { Box, Button, Card, Stack, Typography } from "@mui/material";
 import { MovableFrame } from "../../../MovableFrame/MovabledFrame";
 import { useState } from "react";
-import { authClient } from "../../../../lib/auth-client";
 
 interface ProductProps {
   P: {
@@ -68,7 +67,7 @@ export default function ProductCard({ P, setOpen, setId }: ProductProps) {
       }}
     >
       <MovableFrame />
-      <Box sx={{ display: hovered === P._id ? "" : "none" }}>
+      <Box sx={{display:"none" }}>
         <Button
           onClick={(e) => {
             e.preventDefault();
@@ -128,6 +127,7 @@ export default function ProductCard({ P, setOpen, setId }: ProductProps) {
             px: 1.2,
             py: 0.4,
             borderRadius: "6px",
+            zIndex:3
           }}
         >
           SALE

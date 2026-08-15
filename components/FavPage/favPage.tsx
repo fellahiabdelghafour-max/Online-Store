@@ -45,7 +45,7 @@ export default function FaveComponent() {
                 sx={{
                   fontSize: "30px",
                   fontWeight: 900,
-                  textShadow: "10px 10px 10px",
+                  textShadow: "1px 1px 10px",
                   textAlign: "center",
                 }}
               >

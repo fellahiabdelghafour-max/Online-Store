@@ -28,7 +28,7 @@ const icon_desc = [
 
 export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
   const { data } = authClient.useSession();
-  const ToastContext=useToastContext();
+  const ToastContext = useToastContext();
   const Product = useQuery(api.Functions.product.getProductById, { id });
   const ProductContext = useProductContext();
   const RelatedProducts = usePaginatedQuery(
@@ -53,7 +53,6 @@ export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
     api.Functions.Fav.deleteFavProduct,
   );
 
-
   function createORdeleteFavProduct() {
     if (!ProductFav) {
       const UserId = data?.user.id;
@@ -76,43 +75,52 @@ export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
     id: id,
   });
 
-
-
-    if(!ToastContext) return;
-  const {setOpenT,setTypeM,setMessage}=ToastContext;
-
+  if (!ToastContext) return;
+  const { setOpenT, setTypeM, setMessage } = ToastContext;
 
   function AddNewProductToCart() {
-    if (!Product || !data || Product.amount < counter) return;
-    try{
-    const UserId = data?.user.id;
-    if (ProductExist) {
-      const newQuantity = ProductExist.quantity + counter;
-      updateProductAmountMutation({
-        id: ProductExist._id,
-        quantity: newQuantity,
-      });
-
-    } else {
-      addProductToCartMutation({
-        UserId: UserId,
-        ProductId: id,
-        quantity: counter,
-      });      
+    if (!data) {
+      setMessage("please sign in first");
+      setTypeM("error");
+      setOpenT(true);
+      return;
     }
-    setCounter(1);
-    setMessage('Success');
-    setTypeM('success');
-    setOpenT(true)
-    }    catch(error){
-     const message=  error instanceof Error ?
-                     error.message
-                     :typeof error==='string'
-                     ?error:
-                     'Un expected Error';
-            setMessage(message);
-            setTypeM('error');
-            setOpenT(true)
+    if (Product && Product?.amount < counter) {
+      setMessage("this quantity is not avilable");
+      setTypeM("error");
+      setOpenT(true);
+      return;
+    }
+    if (!Product || !data || Product.amount < counter) return;
+    try {
+      const UserId = data?.user.id;
+      if (ProductExist) {
+        const newQuantity = ProductExist.quantity + counter;
+        updateProductAmountMutation({
+          id: ProductExist._id,
+          quantity: newQuantity,
+        });
+      } else {
+        addProductToCartMutation({
+          UserId: UserId,
+          ProductId: id,
+          quantity: counter,
+        });
+      }
+      setCounter(1);
+      setMessage("Success");
+      setTypeM("success");
+      setOpenT(true);
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : typeof error === "string"
+            ? error
+            : "Un expected Error";
+      setMessage(message);
+      setTypeM("error");
+      setOpenT(true);
     }
   }
   if (!Product?.image) return;
@@ -312,7 +320,6 @@ export default function ProductPageComponent({ id }: { id: Id<"Product"> }) {
             <Stack direction={"row"} sx={{ width: "100%", mb: 4 }} spacing={1}>
               <Button
                 onClick={AddNewProductToCart}
-                disabled={data && Product.amount !== 0 ? false : true}
                 sx={{ width: "80%", height: "60px" }}
                 color="primary"
                 variant="contained"

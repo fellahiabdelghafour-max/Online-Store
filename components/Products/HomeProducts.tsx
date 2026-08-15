@@ -50,7 +50,7 @@ export default function Products() {
       <Button
         color="primary"
         variant="contained"
-        sx={{ ml: 2 }}
+        sx={{ ml: 2 ,display:'none'}}
         onClick={() => setOpen("create")}
       >
         Create New Product

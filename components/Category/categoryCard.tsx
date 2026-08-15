@@ -25,14 +25,14 @@ export default function CtegoryCards() {
           borderTop: "solid 4px #006aff",
           display: "inline",
           borderRadius: "3px",
+          
         }}
-      >
-        {" "}
+      > 
         Shop By Category
       </Typography>
       <Grid container spacing={2}>
         {Categories.map((Category) => (
-          <Grid key={Category._id} size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid key={Category._id} size={{ xs: 6, sm: 6, md: 3 }}>
             <Card
               sx={{
                 position: "relative",
@@ -54,7 +54,7 @@ export default function CtegoryCards() {
               }}
             >
               <Button
-                sx={{ position: "absolute", right: 4, top: 2 }}
+                sx={{ position: "absolute", right: 4, top: 2,display:'none' }}
                 color="info"
                 variant="contained"
                 onClick={()=>{

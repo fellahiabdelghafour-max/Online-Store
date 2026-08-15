@@ -158,6 +158,7 @@ export default function DrawerComponent({
             onClick={SignOut}
             loading={isPending}
             loadingPosition="start"
+            sx={{color:'text.secondary'}}
           >
             Sign Out
           </Button>

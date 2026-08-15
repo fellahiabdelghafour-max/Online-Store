@@ -2,7 +2,7 @@ import { Box, Card, Skeleton, Typography } from "@mui/material";
 
 export default function SkeletonProducts() {
   return (
-    <Box sx={{ width: "100%", minHeight: "100vh", p: { xs: 2, md: 4 } }}>
+    <Box sx={{ width: "100%", minHeight: "100vh", p: { xs: 2, md: 4 },mt: 10, }}>
       <Typography
         sx={{
           fontSize: { xs: "20px", md: "30px" },
@@ -19,13 +19,14 @@ export default function SkeletonProducts() {
         sx={{
           display: "grid",
           gridTemplateColumns: {
-            xs: "1fr",
-            sm: "repeat(2, 1fr)",
-            md: "repeat(3, 1fr)",
-            lg: "repeat(4, 1fr)",
+            xs: "repeat(2, minmax(0, 1fr))",
+            sm: "repeat(2, minmax(0, 1fr))",
+            md: "repeat(3, minmax(0, 1fr))",
+            lg: "repeat(4, minmax(0, 1fr))",
           },
-          gap: 3,
-          justifyItems: "center",
+          gap: { xs: 1.5, sm: 2, md: 3 },
+          mt: { xs: 3, md: 4 },
+          width: "100%",
         }}
       >
         {Array(8)

@@ -1,12 +1,24 @@
-import { Box, Card, Grid, Skeleton } from "@mui/material";
+import { Box, Card, Grid, Skeleton, Typography } from "@mui/material";
 
 export default function SkeletonCategory() {
   return (
-    <Box>
-
+    <Box sx={{ px: 2, mt: 2, position:'relative' }}>
+              <Typography
+                sx={{
+                  fontSize: { sm: "20px", md: "30px" },
+                  fontWeight: 900,
+                  borderTop: "solid 4px #006aff",
+                  display: "inline",
+                  borderRadius: "3px",
+                  pb:2,
+                }}
+              >
+                {" "}
+                Shop By Category
+              </Typography>
       <Grid container spacing={2} sx={{ width: "100%" }}>
         {Array(4).fill(null).map((_, i) => (
-          <Grid key={i} size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid key={i} size={{ xs: 6, sm: 6, md: 3 }} sx={{p:2}}>
             <Card
               sx={{
                 position: "relative",
